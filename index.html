@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>إحياء | حمّل تطبيق التبرع بالدم</title>
-  <meta name="description" content="إحياء: منصة ليبية للتبرع بالدم. نداءات استغاثة فورية، حملات تبرع، وبنوك الدم القريبة منك. حمّل التطبيق لأندرويد الآن.">
+  <title>إحياء | المنصة الوطنية الرقمية للتبرع بالدم في ليبيا</title>
+  <meta name="description" content="إحياء: منصة ويب وتطبيق موبايل لرفع كفاءة التبرع بالدم في ليبيا. نداءات استغاثة تصل للمتبرعين المتطابقين القريبين لحظياً، وتوثيق التبرع برمز QR، وحملات تبرع منظمة. حمّل التطبيق لأندرويد مجاناً.">
   <meta name="theme-color" content="#B90014">
   <meta name="color-scheme" content="light">
 
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_LY">
-  <meta property="og:title" content="إحياء | منصة ليبية للتبرع بالدم">
-  <meta property="og:description" content="«وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا». حمّل تطبيق إحياء لأندرويد.">
+  <meta property="og:title" content="إحياء | المنصة الوطنية الرقمية للتبرع بالدم في ليبيا">
+  <meta property="og:description" content="«وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا». شاهد فكرة المشروع وحمّل تطبيق إحياء لأندرويد.">
   <meta property="og:url" content="https://abdoshebani.github.io/ehyaa/">
   <meta property="og:image" content="https://abdoshebani.github.io/ehyaa/assets/img/og.jpg">
   <link rel="canonical" href="https://abdoshebani.github.io/ehyaa/">
@@ -26,155 +26,438 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Tajawal:wght@400;500;700;800;900&display=swap">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="preload" as="image" href="assets/img/logo.jpg">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
+  <!-- أيقونات (Material Icons) تُستخدم بالرمز <use> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></symbol>
+    <symbol id="i-hospital" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-1.99.9-1.99 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-1 11h-4v4h-4v-4H6v-4h4V6h4v4h4v4z"/></symbol>
+    <symbol id="i-groups" viewBox="0 0 24 24"><path d="M12 12.75c1.63 0 3.07.39 4.24.9 1.08.48 1.76 1.56 1.76 2.73V18H6v-1.61c0-1.18.68-2.26 1.76-2.73 1.17-.52 2.61-.91 4.24-.91zM4 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm1.13 1.1c-.37-.06-.74-.1-1.13-.1-.99 0-1.93.21-2.78.58A2.01 2.01 0 0 0 0 16.43V18h4.5v-1.61c0-.83.23-1.61.63-2.29zM20 13c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm4 3.43c0-.81-.48-1.53-1.22-1.85A6.95 6.95 0 0 0 20 14c-.39 0-.76.04-1.13.1.4.68.63 1.46.63 2.29V18H24v-1.57zM12 6c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58a.49.49 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.49.49 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></symbol>
+    <symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zm0 10h2v2h-2zm-6-6h2v2h-2zm2 2h2v2h-2zm-2 2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm0-4h2v2h-2zm2 2h2v2h-2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></symbol>
+    <symbol id="i-android" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></symbol>
+    <symbol id="i-youtube" viewBox="0 0 24 24"><path d="M21.58 7.19a2.5 2.5 0 0 0-1.77-1.77C18.25 5 12 5 12 5s-6.25 0-7.81.42a2.5 2.5 0 0 0-1.77 1.77C2 8.75 2 12 2 12s0 3.25.42 4.81a2.5 2.5 0 0 0 1.77 1.77C5.75 19 12 19 12 19s6.25 0 7.81-.42a2.5 2.5 0 0 0 1.77-1.77C22 15.25 22 12 22 12s0-3.25-.42-4.81zM10 15V9l5.2 3-5.2 3z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M11 4h2v12l5.5-5.5 1.42 1.42L12 19.84l-7.92-7.92L5.5 10.5 11 16z"/></symbol>
+  </svg>
+
   <a class="skip" href="#download">تخطَّ إلى التحميل</a>
 
   <header class="topbar">
     <div class="wrap topbar__in">
-      <a class="brand" href="#top" aria-label="إحياء، الصفحة الرئيسية">
+      <a class="brand" href="#top" aria-label="إحياء، أعلى الصفحة">
         <img src="assets/img/icon-192.png" alt="" width="36" height="36">
         <span>إحياء</span>
       </a>
-      <nav class="topbar__nav" aria-label="روابط الصفحة">
+      <nav class="topbar__nav" id="site-nav" aria-label="أقسام الصفحة">
+        <a href="#video">الفيديو</a>
+        <a href="#idea">الفكرة</a>
+        <a href="#how">كيف يعمل</a>
         <a href="#features">المزايا</a>
-        <a href="#install">طريقة التثبيت</a>
-        <a href="#faq">أسئلة شائعة</a>
+        <a href="#screens">لقطات</a>
+        <a href="#download" class="topbar__nav-cta">التحميل</a>
       </nav>
-      <a class="btn btn--sm btn--primary js-download" href="#" data-placement="header">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-        تحميل
+      <a class="btn btn--sm btn--primary topbar__cta" href="#download">
+        <svg aria-hidden="true"><use href="#i-download"/></svg>
+        حمّل التطبيق
       </a>
+      <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="القائمة">
+        <svg class="menu-btn__open" aria-hidden="true"><use href="#i-menu"/></svg>
+        <svg class="menu-btn__close" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
     </div>
   </header>
 
   <main id="top">
-    <!-- ===== الواجهة ===== -->
+    <!-- ===== المقدمة ===== -->
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
       <div class="wrap hero__grid">
         <div class="hero__text">
-          <div class="logo-badge">
-            <span class="pulse" aria-hidden="true"></span>
-            <img src="assets/img/logo.jpg" alt="شعار إحياء: قطرة دم بين يدين" width="480" height="464">
+          <div class="hero__brand">
+            <div class="logo-badge">
+              <span class="pulse" aria-hidden="true"></span>
+              <img src="assets/img/logo.jpg" alt="شعار إحياء: قطرة دم بين يدين" width="480" height="464">
+            </div>
+            <div>
+              <span class="eyebrow">المنصة الوطنية الرقمية للتبرع بالدم</span>
+              <h1>إحياء</h1>
+            </div>
           </div>
 
-          <h1>إحياء</h1>
-          <p class="tagline">منصة ليبية للتبرع بالدم</p>
+          <p class="tagline">منصة ويب وتطبيق موبايل لرفع كفاءة التبرع بالدم في ليبيا</p>
 
           <figure class="ayah">
-            <blockquote class="ayah__text" lang="ar"><span class="ayah__bracket" aria-hidden="true">﴿</span><span class="ayah__words">وَمَنْ أَحْيَاهَا فَكَأَنَّمَآ أَحْيَا ٱلنَّاسَ جَمِيعًۭا</span><span class="ayah__bracket" aria-hidden="true">﴾</span></blockquote>
+            <blockquote class="ayah__text" lang="ar"><span class="ayah__line"><span class="ayah__bracket" aria-hidden="true">﴿</span>وَمَنْ أَحْيَاهَا فَكَأَنَّمَآ أَحْيَا ٱلنَّاسَ جَمِيعًۭا<span class="ayah__bracket" aria-hidden="true">﴾</span></span></blockquote>
             <figcaption>سورة المائدة، الآية 32</figcaption>
           </figure>
 
           <p class="lead">
-            يربط بين المتبرعين ومن يحتاج الدم في كل ليبيا: نداءات استغاثة تصلك فوراً،
-            وحملات تبرع قريبة منك، وبنوك الدم على الخريطة.
+            بدل نداءات الاستغاثة العشوائية على وسائل التواصل، يوصل «إحياء» طلب الدم
+            إلى المتبرعين المتطابقين الأقرب إلى المريض، لحظياً.
           </p>
 
-          <div class="cta" id="download">
-            <a class="store store--android js-download" href="#" data-placement="hero">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.64.64 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.64.64 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
-              <span class="store__text">
-                <small>حمّل الآن لـ</small>
-                <strong>أندرويد</strong>
-              </span>
-              <svg class="store__arrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <div class="hero__actions">
+            <a class="btn btn--primary btn--lg" href="#video">
+              <svg aria-hidden="true"><use href="#i-play"/></svg>
+              شاهد الفكرة
             </a>
-
-            <div class="store store--ios" role="note" aria-label="نسخة آيفون قريباً">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.14-2.77.83-3.49.83-.72 0-1.83-.81-3.01-.79-1.55.02-2.98.9-3.78 2.29-1.61 2.8-.41 6.94 1.16 9.21.77 1.11 1.68 2.36 2.88 2.31 1.16-.05 1.59-.75 2.99-.75 1.39 0 1.79.75 3.01.72 1.24-.02 2.03-1.13 2.79-2.25.88-1.29 1.24-2.53 1.26-2.6-.03-.01-2.42-.93-2.45-3.71zM14.08 5.85c.64-.77 1.07-1.85.95-2.92-.92.04-2.03.61-2.69 1.38-.59.68-1.11 1.77-.97 2.82 1.02.08 2.07-.52 2.71-1.28z"/></svg>
-              <span class="store__text">
-                <small>iOS</small>
-                <strong>آيفون</strong>
-              </span>
-              <span class="soon">قريباً</span>
-            </div>
+            <a class="btn btn--outline btn--lg" href="#download">
+              <svg aria-hidden="true"><use href="#i-android"/></svg>
+              حمّل التطبيق
+            </a>
           </div>
 
-          <p class="meta" id="release-meta">
-            <span data-release="version">الإصدار 1.0.0</span>
-            <span aria-hidden="true">·</span>
-            <span data-release="size">84 م.ب</span>
-            <span aria-hidden="true">·</span>
-            <span>أندرويد <span data-release="minAndroid">7.0</span> فأحدث</span>
-          </p>
-
-          <p class="notice notice--ios" hidden>
-            أنت تتصفح من آيفون. نسخة iOS قيد التجهيز، وستتوفر هنا قريباً بإذن الله.
-          </p>
-          <p class="notice notice--inapp" hidden>
-            إن لم يبدأ التحميل، افتح هذه الصفحة في متصفح Chrome: اضغط على النقاط الثلاث ثم «فتح في المتصفح».
-          </p>
+          <ul class="hero__points" aria-label="باختصار">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>مجاني بالكامل</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>نداءات فورية</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>توثيق برمز QR</li>
+          </ul>
         </div>
 
-        <!-- لقطة حقيقية من التطبيق (ويدجتات Flutter نفسها ببيانات توضيحية)، وفوقها شريط حالة iPhone -->
+        <!-- لقطة حقيقية من التطبيق (ويدجتات Flutter نفسها ببيانات توضيحية) -->
         <div class="hero__phone">
           <div class="phone">
             <div class="phone__screen">
               <img class="phone__shot" src="assets/img/app-feed.png" width="1179" height="2556"
                    alt="شاشة نداءات الاستغاثة في تطبيق إحياء" decoding="async">
-              <div class="statusbar" aria-hidden="true">
-                <span class="statusbar__time">9:41</span>
-                <span class="island"></span>
-                <span class="statusbar__icons">
-                  <svg viewBox="0 0 18 12" class="sb-signal"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-                  <svg viewBox="0 0 16 12" class="sb-wifi"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.6.5 3.5 1.4l1.3-1.3A6.7 6.7 0 0 0 8 4 6.7 6.7 0 0 0 3.2 5.9l1.3 1.3c.9-.9 2.2-1.4 3.5-1.4Zm0 3.6c.4 0 .8.1 1.1.4L8 11.6 6.9 9.8c.3-.3.7-.4 1.1-.4Z"/></svg>
-                  <span class="sb-battery"><i></i></span>
-                </span>
-              </div>
-              <span class="home-indicator" aria-hidden="true"></span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===== المزايا ===== -->
-    <section class="section" id="features">
+    <!-- ===== الفيديو ===== -->
+    <section class="section section--dark" id="video" aria-labelledby="video-title">
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 H420 l22 -46 l26 92 l24 -70 l18 34 H760 l16 -24 l16 24 H1200"/>
+      </svg>
       <div class="wrap">
-        <h2 class="section__title">كل ما يحتاجه المتبرع في تطبيق واحد</h2>
-        <p class="section__sub">صُمّم ليكون سريعاً وبسيطاً، ويعمل حتى على الهواتف المتواضعة.</p>
-        <div class="features">
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11v2h4v-2h-4zm-2 6.61c.96.71 2.21 1.65 3.2 2.39.4-.53.8-1.07 1.2-1.6-.99-.74-2.24-1.68-3.2-2.4-.4.54-.8 1.08-1.2 1.61zM20.4 5.6c-.4-.53-.8-1.07-1.2-1.6-.99.74-2.24 1.68-3.2 2.4.4.53.8 1.07 1.2 1.6.96-.72 2.21-1.65 3.2-2.4zM4 9c-1.1 0-2 .9-2 2v2c0 1.1.9 2 2 2h1v4h2v-4h1l5 3V6L8 9H4zm11.5 3c0-1.33-.58-2.53-1.5-3.35v6.69c.92-.81 1.5-2.01 1.5-3.34z"/></svg></span>
-            <h3>نداءات استغاثة فورية</h3>
-            <p>انشر طلب دم لمريضك في دقيقة، وتصل النداءات المطابقة لفصيلتك إلى هاتفك مباشرة.</p>
+        <header class="section__head">
+          <span class="kicker kicker--light">فيديو تعريفي</span>
+          <h2 class="section__title" id="video-title">شاهد فكرة «إحياء» في دقائق</h2>
+          <p class="section__sub">كيف يصل نداء الاستغاثة إلى المتبرع المناسب، وكيف يُوثَّق التبرع من البداية إلى النهاية.</p>
+        </header>
+        <div class="video reveal">
+          <div class="video__frame">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/frmVSi-tdl8?rel=0&amp;playsinline=1"
+              title="فكرة مشروع إحياء: المنصة الوطنية الرقمية لإدارة وتنظيم التبرع بالدم في ليبيا"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+          </div>
+          <a class="video__yt" href="https://www.youtube.com/watch?v=frmVSi-tdl8" target="_blank" rel="noopener">
+            <svg aria-hidden="true"><use href="#i-youtube"/></svg>
+            شاهد على يوتيوب
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== الفكرة: المشكلة والحل ===== -->
+    <section class="section" id="idea" aria-labelledby="idea-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="kicker">الفكرة</span>
+          <h2 class="section__title" id="idea-title">لماذا «إحياء»؟</h2>
+          <p class="section__sub section__sub--wide">
+            يعتمد التبرع بالدم في ليبيا اليوم على نداءات استغاثة عشوائية عبر وسائل التواصل،
+            وبيانات الفصائل مشتتة، والتنسيق بين المستشفيات والمواطنين ضعيف.
+            «إحياء» منصة وطنية متكاملة تجمع كل ذلك في مكان واحد.
+          </p>
+        </header>
+
+        <div class="idea">
+          <article class="idea__card idea__card--problem reveal">
+            <span class="idea__ico"><svg aria-hidden="true"><use href="#i-warning"/></svg></span>
+            <h3>المشكلة</h3>
+            <ul>
+              <li>بيانات التبرع والفصائل مشتتة بين المستشفيات.</li>
+              <li>الاستجابة للحالات الطارئة بطيئة وضعيفة.</li>
+              <li>طلب الدم يعتمد على منشورات السوشيال ميديا بشكل عشوائي.</li>
+            </ul>
           </article>
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3z"/></svg></span>
-            <h3>حملات التبرع</h3>
-            <p>تابع حملات التبرع في مدينتك، وسجّل حضورك بضغطة واحدة.</p>
+          <article class="idea__card idea__card--solution reveal">
+            <span class="idea__ico"><svg aria-hidden="true"><use href="#i-bulb"/></svg></span>
+            <h3>الحل</h3>
+            <ul>
+              <li>منصة ويب للمراكز الطبية والجهات الداعمة والإدارة.</li>
+              <li>تطبيق موبايل يوصل المتبرع إلى أقرب حالة لحظياً.</li>
+              <li>توثيق التبرع ميدانياً بالمسح الضوئي، وتقارير حية لصنّاع القرار.</li>
+            </ul>
           </article>
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg></span>
-            <h3>بنوك الدم على الخريطة</h3>
-            <p>اعرف أقرب مصرف دم إليك، وعنوانه وحالته، قبل أن تتحرك.</p>
+        </div>
+
+        <div class="goals reveal">
+          <h3 class="goals__title">ما يحققه المشروع</h3>
+          <ul class="goals__list">
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>سجل موحّد لكل المستشفيات وبنوك الدم</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>وصول سريع لأقرب متبرع مؤهل</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>حساب فترات التعافي تلقائياً</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>بديل منظّم لمنشورات السوشيال ميديا</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>حماية خصوصية المرضى وأصحاب الطلبات</li>
+            <li><svg aria-hidden="true"><use href="#i-check"/></svg>تنظيم حملات الجهات التطوعية</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== المستخدمون ===== -->
+    <section class="section section--alt" id="users" aria-labelledby="users-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="kicker">لمن صُمّم؟</span>
+          <h2 class="section__title" id="users-title">منصة واحدة تخدم الجميع</h2>
+        </header>
+        <div class="users">
+          <article class="user reveal">
+            <span class="user__ico"><svg aria-hidden="true"><use href="#i-person"/></svg></span>
+            <div>
+              <h3>المواطن</h3>
+              <p>متبرع يصله النداء المناسب لفصيلته، أو صاحب حالة يطلب الدم بسرعة.</p>
+            </div>
           </article>
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
-            <h3>محادثة آمنة</h3>
-            <p>تواصل مع صاحب الطلب مباشرة داخل التطبيق، مع إمكانية الحظر والإبلاغ عن أي إساءة.</p>
+          <article class="user reveal">
+            <span class="user__ico"><svg aria-hidden="true"><use href="#i-hospital"/></svg></span>
+            <div>
+              <h3>المركز الطبي</h3>
+              <p>يحدّث النواقص من لوحة تحكم خاصة، ويتابع المتبرعين ويوثّق تبرعاتهم.</p>
+            </div>
           </article>
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg></span>
-            <h3>توثيق التبرع</h3>
-            <p>يُوثَّق تبرعك برمز QR في المركز الطبي، فيُسجَّل في سجلك تلقائياً.</p>
+          <article class="user reveal">
+            <span class="user__ico"><svg aria-hidden="true"><use href="#i-groups"/></svg></span>
+            <div>
+              <h3>الجهة الداعمة</h3>
+              <p>تعلن عن حملات التبرع الميدانية وتنظّم المشاركين فيها.</p>
+            </div>
           </article>
-          <article class="feature">
-            <span class="feature__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.95 8.95 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></span>
-            <h3>سجلك وأهليتك</h3>
-            <p>تابع تاريخ تبرعاتك، واعرف متى تصبح مؤهلاً للتبرع من جديد.</p>
+          <article class="user reveal">
+            <span class="user__ico"><svg aria-hidden="true"><use href="#i-settings"/></svg></span>
+            <div>
+              <h3>الإدارة</h3>
+              <p>تدير المنصة وتتابع المؤشرات والتقارير على مستوى ليبيا.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== طريقة التثبيت ===== -->
-    <section class="section section--alt" id="install">
+    <!-- ===== كيف يعمل ===== -->
+    <section class="section" id="how" aria-labelledby="how-title">
       <div class="wrap">
-        <h2 class="section__title">التثبيت في أربع خطوات</h2>
-        <p class="section__sub">التطبيق ليس على Google Play بعد، لذلك يطلب أندرويد إذناً قبل التثبيت. هذا طبيعي.</p>
+        <header class="section__head">
+          <span class="kicker">كيف يعمل</span>
+          <h2 class="section__title" id="how-title">من النداء إلى إنقاذ حياة</h2>
+        </header>
+        <ol class="flow">
+          <li class="flow__step reveal">
+            <span class="flow__num">1</span>
+            <span class="flow__ico"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+            <h3>نداء</h3>
+            <p>المركز الطبي أو المواطن ينشر طلب دم بالفصيلة والكمية والمستشفى.</p>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">2</span>
+            <span class="flow__ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>توجيه</h3>
+            <p>يصل النداء آلياً إلى المتبرعين المتطابقين في النطاق القريب.</p>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">3</span>
+            <span class="flow__ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>تلبية</h3>
+            <p>يلبّي المتبرع النداء، ويتواصل مع صاحب الطلب، ويتوجه للمركز.</p>
+          </li>
+          <li class="flow__step reveal">
+            <span class="flow__num">4</span>
+            <span class="flow__ico"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+            <h3>توثيق</h3>
+            <p>يُمسح رمز QR في المركز، فيُوثَّق التبرع وتُحسب فترة التعافي تلقائياً.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===== المزايا ===== -->
+    <section class="section section--alt" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="kicker">المزايا</span>
+          <h2 class="section__title" id="features-title">كل ما يحتاجه المتبرع في تطبيق واحد</h2>
+          <p class="section__sub">صُمّم ليكون سريعاً وبسيطاً، ويعمل حتى على الهواتف المتواضعة.</p>
+        </header>
+        <div class="features">
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-megaphone"/></svg></span>
+            <h3>نداءات موجّهة جغرافياً</h3>
+            <p>تصلك النداءات المطابقة لفصيلتك والقريبة منك أولاً، بإشعار فوري.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-qr"/></svg></span>
+            <h3>توثيق التبرع بـ QR</h3>
+            <p>رمز رقمي يُمسح في المركز الطبي، فيُسجَّل تبرعك في سجلك تلقائياً.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-heart"/></svg></span>
+            <h3>الحملات الميدانية</h3>
+            <p>تابع حملات التبرع في مدينتك، وسجّل مشاركتك بضغطة واحدة.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>بنوك الدم على الخريطة</h3>
+            <p>اعرف أقرب مصرف دم إليك، وعنوانه وحالته، قبل أن تتحرك.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-history"/></svg></span>
+            <h3>أهليتك وفترة التعافي</h3>
+            <p>تابع سجل تبرعاتك، واعرف متى تصبح مؤهلاً للتبرع من جديد.</p>
+          </article>
+          <article class="feature reveal">
+            <span class="feature__ico"><svg aria-hidden="true"><use href="#i-shield"/></svg></span>
+            <h3>حسابات موثّقة وتواصل آمن</h3>
+            <p>تأكيد الحساب برمز OTP، ومحادثة داخل التطبيق مع الحظر والإبلاغ.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== لقطات من التطبيق ===== -->
+    <section class="section" id="screens" aria-labelledby="screens-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="kicker">لقطات</span>
+          <h2 class="section__title" id="screens-title">جولة داخل التطبيق</h2>
+          <p class="section__sub">لقطات حقيقية من التطبيق نفسه، ببيانات توضيحية.</p>
+        </header>
+      </div>
+      <div class="gallery" tabindex="0" aria-label="لقطات من التطبيق، مرّر أفقياً">
+        <figure class="shot">
+          <div class="phone phone--sm"><div class="phone__screen"><img class="phone__shot" src="assets/img/screen-home.jpg" width="660" height="1431" alt="الشاشة الرئيسية" loading="lazy" decoding="async"></div></div>
+          <figcaption>الرئيسية</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone phone--sm"><div class="phone__screen"><img class="phone__shot" src="assets/img/app-feed.png" width="1179" height="2556" alt="نداءات الاستغاثة" loading="lazy" decoding="async"></div></div>
+          <figcaption>نداءات الاستغاثة</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone phone--sm"><div class="phone__screen"><img class="phone__shot" src="assets/img/screen-campaign-details.jpg" width="660" height="1431" alt="تفاصيل حملة تبرع" loading="lazy" decoding="async"></div></div>
+          <figcaption>تفاصيل الحملة</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone phone--sm"><div class="phone__screen"><img class="phone__shot" src="assets/img/screen-donation-history.jpg" width="660" height="1431" alt="سجل التبرعات" loading="lazy" decoding="async"></div></div>
+          <figcaption>سجل التبرعات</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="phone phone--sm"><div class="phone__screen"><img class="phone__shot" src="assets/img/screen-eligibility.jpg" width="660" height="1431" alt="نموذج أهلية التبرع" loading="lazy" decoding="async"></div></div>
+          <figcaption>أهلية التبرع</figcaption>
+        </figure>
+      </div>
+      <p class="gallery__hint" aria-hidden="true">مرّر لرؤية المزيد ←</p>
+    </section>
+
+    <!-- ===== عن المشروع ===== -->
+    <section class="section section--alt" id="about" aria-labelledby="about-title">
+      <div class="wrap">
+        <header class="section__head">
+          <span class="kicker">عن المشروع</span>
+          <h2 class="section__title" id="about-title">مشروع تخرج بروح وطنية</h2>
+          <p class="section__sub section__sub--wide">
+            من الجهود المشتّتة إلى منظومة مؤسسية مؤتمتة: «إحياء» تحوّل رقمي في قطاع التبرع بالدم،
+            يقرّب المسافات ويسهم مباشرة في إنقاذ الأرواح.
+          </p>
+        </header>
+        <div class="about">
+          <article class="about__card reveal">
+            <h3>فريق العمل</h3>
+            <p class="about__label">تحت إشراف</p>
+            <p class="about__lead">د. عبد المنعم عمر الأسود</p>
+            <p class="about__label">إنجاز</p>
+            <ul class="about__team">
+              <li>عبد الرحمن عبد الحفيظ الشيباني</li>
+              <li>عبد الرؤوف خالد بن عون</li>
+              <li>نسيم أمير الواعر</li>
+            </ul>
+          </article>
+          <article class="about__card reveal">
+            <h3>التقنيات</h3>
+            <ul class="chips">
+              <li>Flutter</li><li>Dart</li><li>Laravel</li><li>PHP</li><li>Livewire</li>
+              <li>MySQL</li><li>Firebase FCM</li><li>Resala SMS</li><li>Tailwind CSS</li><li>Alpine.js</li>
+            </ul>
+            <p class="about__note">تطبيق موبايل بـ Flutter، ولوحات تحكم ويب بـ Laravel، وإشعارات فورية ورسائل تحقق SMS.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== التحميل ===== -->
+    <section class="download" id="download" aria-labelledby="download-title">
+      <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 70 H360 l22 -46 l26 92 l24 -70 l18 34 H820 l16 -24 l16 24 H1200"/>
+      </svg>
+      <div class="wrap download__in">
+        <img class="download__logo" src="assets/img/icon-192.png" alt="" width="84" height="84" loading="lazy">
+        <h2 id="download-title">جرّب «إحياء» الآن</h2>
+        <p class="download__sub">مجاني بالكامل وبلا إعلانات. تبرعك قد يكون حياةً كاملة لشخص آخر.</p>
+
+        <div class="stores">
+          <a class="store store--android js-download" href="#" data-placement="download">
+            <svg aria-hidden="true"><use href="#i-android"/></svg>
+            <span class="store__text">
+              <small>حمّل الآن لـ</small>
+              <strong>أندرويد</strong>
+            </span>
+            <svg class="store__arrow" aria-hidden="true"><use href="#i-download"/></svg>
+          </a>
+          <div class="store store--ios" role="note" aria-label="نسخة آيفون قريباً">
+            <svg aria-hidden="true"><use href="#i-apple"/></svg>
+            <span class="store__text">
+              <small>iOS</small>
+              <strong>آيفون</strong>
+            </span>
+            <span class="soon">قريباً</span>
+          </div>
+        </div>
+
+        <p class="meta">
+          <span data-release="version">الإصدار 1.0.0</span>
+          <span aria-hidden="true">·</span>
+          <span data-release="size">84 م.ب</span>
+          <span aria-hidden="true">·</span>
+          <span>أندرويد <span data-release="minAndroid">7.0</span> فأحدث</span>
+        </p>
+
+        <p class="notice notice--ios" hidden>
+          أنت تتصفح من آيفون. نسخة iOS قيد التجهيز، وستتوفر هنا قريباً بإذن الله.
+        </p>
+        <p class="notice notice--inapp" hidden>
+          إن لم يبدأ التحميل، افتح هذه الصفحة في متصفح Chrome: اضغط على النقاط الثلاث ثم «فتح في المتصفح».
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== طريقة التثبيت ===== -->
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <header class="section__head">
+          <h2 class="section__title" id="install-title">التثبيت في أربع خطوات</h2>
+          <p class="section__sub">التطبيق ليس على Google Play بعد، لذلك يطلب أندرويد إذناً قبل التثبيت. هذا طبيعي.</p>
+        </header>
         <ol class="steps">
           <li class="step">
             <span class="step__num">1</span>
@@ -209,9 +492,11 @@
     </section>
 
     <!-- ===== أسئلة شائعة ===== -->
-    <section class="section" id="faq">
+    <section class="section section--alt" id="faq" aria-labelledby="faq-title">
       <div class="wrap wrap--narrow">
-        <h2 class="section__title">أسئلة شائعة</h2>
+        <header class="section__head">
+          <h2 class="section__title" id="faq-title">أسئلة شائعة</h2>
+        </header>
         <div class="faq">
           <details>
             <summary>هل التطبيق مجاني؟</summary>
@@ -240,32 +525,33 @@
         </div>
       </div>
     </section>
-
-    <!-- ===== دعوة أخيرة ===== -->
-    <section class="final">
-      <div class="wrap final__in">
-        <img src="assets/img/icon-192.png" alt="" width="72" height="72" loading="lazy">
-        <h2>تبرعك قد يكون حياةً كاملة لشخص آخر</h2>
-        <a class="btn btn--light js-download" href="#" data-placement="footer">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
-          حمّل إحياء لأندرويد
-        </a>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap">
-      <p>© <span id="year">2026</span> إحياء. منصة ليبية للتبرع بالدم.</p>
-      <p class="footer__small">آخر تحديث للتطبيق: <span data-release="date">—</span></p>
+    <div class="wrap footer__in">
+      <a class="brand brand--light" href="#top">
+        <img src="assets/img/icon-192.png" alt="" width="36" height="36" loading="lazy">
+        <span>إحياء</span>
+      </a>
+      <p>المنصة الوطنية الرقمية للتبرع بالدم في ليبيا.</p>
+      <nav class="footer__links" aria-label="روابط سريعة">
+        <a href="#video">الفيديو</a>
+        <a href="#idea">الفكرة</a>
+        <a href="#download">التحميل</a>
+        <a href="https://www.youtube.com/watch?v=frmVSi-tdl8" target="_blank" rel="noopener">يوتيوب</a>
+      </nav>
+      <p class="footer__small">© <span id="year">2026</span> إحياء · آخر تحديث للتطبيق: <span data-release="date">—</span></p>
     </div>
   </footer>
 
-  <!-- شريط تحميل ثابت على الهاتف حين يختفي زر الواجهة -->
+  <!-- شريط ثابت على الهاتف: يظهر بعد المقدمة ويختفي عند الوصول لقسم التحميل -->
   <div class="sticky-cta" aria-hidden="true">
     <img src="assets/img/icon-192.png" alt="" width="40" height="40">
-    <div><b>إحياء</b><small data-release="sizeShort">أندرويد</small></div>
-    <a class="btn btn--primary btn--sm js-download" href="#" data-placement="sticky" tabindex="-1">تحميل</a>
+    <div class="sticky-cta__text"><b>إحياء</b><small data-release="sizeShort">أندرويد</small></div>
+    <a class="btn btn--primary btn--sm" href="#download" tabindex="-1">
+      <svg aria-hidden="true"><use href="#i-arrow-down"/></svg>
+      التحميل
+    </a>
   </div>
 
   <div class="toast" role="status" aria-live="polite"></div>
