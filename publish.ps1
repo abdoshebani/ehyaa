@@ -39,5 +39,6 @@ if ($LASTEXITCODE -ne 0) { throw "فشل إنشاء الإصدار على GitHub
 
 git add release.js
 git commit -m "release: $tag"
-git push
+# الرفع بحساب GitHub CLI (يتجنب نافذة اختيار الحساب في Git Credential Manager)
+git -c credential.helper= -c "credential.helper=!gh auth git-credential" push
 Write-Host "تم النشر: https://$($Repo.Split('/')[0]).github.io/$($Repo.Split('/')[1])/" -ForegroundColor Green
