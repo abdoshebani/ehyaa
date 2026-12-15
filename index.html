@@ -108,67 +108,22 @@
           </p>
         </div>
 
-        <!-- نموذج من واجهة التطبيق، مبني بالكود لا صورة -->
-        <div class="hero__phone" aria-hidden="true">
+        <!-- لقطة حقيقية من التطبيق (ويدجتات Flutter نفسها ببيانات توضيحية)، وفوقها شريط حالة iPhone -->
+        <div class="hero__phone">
           <div class="phone">
-            <div class="phone__notch"></div>
             <div class="phone__screen">
-              <div class="app-bar">
-                <span class="ico-menu"></span>
-                <b>نداءات الاستغاثة</b>
-                <span class="ico-bell"><i></i></span>
+              <img class="phone__shot" src="assets/img/app-feed.png" width="1179" height="2556"
+                   alt="شاشة نداءات الاستغاثة في تطبيق إحياء" decoding="async">
+              <div class="statusbar" aria-hidden="true">
+                <span class="statusbar__time">9:41</span>
+                <span class="island"></span>
+                <span class="statusbar__icons">
+                  <svg viewBox="0 0 18 12" class="sb-signal"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+                  <svg viewBox="0 0 16 12" class="sb-wifi"><path d="M8 2.2c2.3 0 4.4.9 6 2.4l1.2-1.3A10.4 10.4 0 0 0 8 .4 10.4 10.4 0 0 0 .8 3.3L2 4.6a8.6 8.6 0 0 1 6-2.4Zm0 3.6c1.3 0 2.6.5 3.5 1.4l1.3-1.3A6.7 6.7 0 0 0 8 4 6.7 6.7 0 0 0 3.2 5.9l1.3 1.3c.9-.9 2.2-1.4 3.5-1.4Zm0 3.6c.4 0 .8.1 1.1.4L8 11.6 6.9 9.8c.3-.3.7-.4 1.1-.4Z"/></svg>
+                  <span class="sb-battery"><i></i></span>
+                </span>
               </div>
-              <div class="chips">
-                <span class="chip">المدينة: <b>الكل</b></span>
-                <span class="chip">الفصيلة: <b>الكل</b></span>
-              </div>
-
-              <div class="req-card req-card--urgent">
-                <div class="req-card__top">
-                  <span class="drop"><span>AB-</span></span>
-                  <div class="req-card__info">
-                    <div class="tags"><span class="tag tag--red">مستعجل</span><span class="tag tag--green">متطابق معك</span></div>
-                    <b>مركز طرابلس الطبي</b>
-                    <small><span class="ico-pin"></span>يبعد 3.2 كم</small>
-                  </div>
-                </div>
-                <div class="req-card__bottom">
-                  <div class="progress"><small>تم توفير 2 من أصل 5 أكياس</small><span><i style="width:40%"></i></span></div>
-                  <span class="mini-btn">التفاصيل</span>
-                </div>
-              </div>
-
-              <div class="req-card">
-                <div class="req-card__top">
-                  <span class="drop"><span>O+</span></span>
-                  <div class="req-card__info">
-                    <div class="tags"><span class="tag tag--green">متطابق معك</span></div>
-                    <b>مستشفى بنغازي المركزي</b>
-                    <small><span class="ico-pin"></span>يبعد 5.8 كم</small>
-                  </div>
-                </div>
-                <div class="req-card__bottom">
-                  <div class="progress"><small>تم توفير 4 من أصل 6 أكياس</small><span><i style="width:66%"></i></span></div>
-                  <span class="mini-btn">التفاصيل</span>
-                </div>
-              </div>
-
-              <div class="camp-card">
-                <span class="camp-card__ico"></span>
-                <div>
-                  <div class="tags"><span class="tag tag--green">نشطة</span></div>
-                  <b>حملة التبرع الكبرى</b>
-                  <small>السبت 9:00 ص · طرابلس</small>
-                </div>
-              </div>
-
-              <div class="bottom-nav">
-                <span class="on"><i class="ico-home"></i>الرئيسية</span>
-                <span><i class="ico-list"></i>نداءاتي</span>
-                <span class="fab"><i></i>طلب دم</span>
-                <span><i class="ico-pin2"></i>المراكز</span>
-                <span><i class="ico-user"></i>حسابي</span>
-              </div>
+              <span class="home-indicator" aria-hidden="true"></span>
             </div>
           </div>
         </div>
