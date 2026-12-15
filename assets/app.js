@@ -87,6 +87,8 @@
   var menuBtn = $(".menu-btn");
   function setMenu(open) {
     topbar.classList.toggle("nav-open", open);
+    // شريط التحميل السفلي يختفي ما دامت القائمة مفتوحة حتى لا يغطيها
+    document.documentElement.classList.toggle("menu-open", open);
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
   }
   if (menuBtn) {

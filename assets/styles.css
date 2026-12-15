@@ -24,10 +24,12 @@
   --quran: "Amiri Quran", "Amiri", "Traditional Arabic", serif;
   --wrap: 1120px;
   --header-h: 64px;
+  /* هامش الجانبين: لا يقل عن 20px، ويتسع لنتوء الشاشة عند تدوير الآيفون أفقياً */
+  --gutter: max(20px, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -48,9 +50,9 @@ p { margin: 0; }
 ul, ol { margin: 0; padding: 0; list-style: none; }
 section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 
-.wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
-.wrap--narrow { width: min(780px, 100% - 40px); }
-@media (max-width: 359px) { .wrap, .wrap--narrow { width: calc(100% - 28px); } }
+.wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
+.wrap--narrow { width: min(780px, 100% - 2 * var(--gutter)); }
+@media (max-width: 359px) { :root { --gutter: max(14px, env(safe-area-inset-left), env(safe-area-inset-right)); } }
 
 .skip {
   position: absolute; inset-inline-start: 12px; top: -60px; z-index: 100;
@@ -78,12 +80,17 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 .btn--ghost { background: var(--low); color: var(--text); }
 
 /* ===== الشريط العلوي ===== */
+/* الشريط معتم: لا يظهر المحتوى من خلاله، ويستطيع Safari أن يأخذ لونه لشريط الحالة */
 .topbar {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(255, 255, 255, .88);
-  -webkit-backdrop-filter: saturate(160%) blur(12px);
-  backdrop-filter: saturate(160%) blur(12px);
-  border-bottom: 1px solid rgba(228, 226, 226, .7);
+  background: #fff;
+  border-bottom: 1px solid var(--outline);
+}
+/* امتداد أبيض فوق الشريط يغطي أي جزء من الصفحة يُظهره المتصفح فوقه
+   (شريط الحالة وشريط العنوان العائم في Safari على iOS 26) */
+.topbar::before {
+  content: ""; position: absolute; inset-inline: 0; bottom: 100%; height: 200px;
+  background: #fff;
 }
 .topbar__in { display: flex; align-items: center; gap: 12px; min-height: var(--header-h); }
 .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 900; font-size: 22px; flex: none; }
@@ -101,7 +108,10 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 /* القائمة على الهاتف والتابلت: لوحة تنسدل تحت الشريط */
 .topbar__nav {
   position: absolute; inset: 100% 0 auto; display: none; flex-direction: column;
-  padding: 8px 20px 18px; background: #fff; border-bottom: 1px solid var(--outline);
+  padding: 8px var(--gutter) 18px;
+  /* على شاشة قصيرة (هاتف أفقي) تُمرَّر القائمة بدل أن يختفي آخرها */
+  max-height: calc(100vh - var(--header-h)); max-height: calc(100dvh - var(--header-h));
+  overflow-y: auto; overscroll-behavior: contain; background: #fff; border-bottom: 1px solid var(--outline);
   box-shadow: 0 18px 30px rgba(27, 28, 28, .08);
 }
 .topbar.nav-open .topbar__nav { display: flex; }
@@ -387,8 +397,8 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 /* ===== لقطات التطبيق ===== */
 .gallery {
   display: flex; gap: 18px; overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-padding-inline: 20px;
-  padding: clamp(28px, 5vw, 40px) max(20px, (100% - var(--wrap)) / 2) 28px;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
+  padding: clamp(28px, 5vw, 40px) max(var(--gutter), (100% - var(--wrap)) / 2) 28px;
   scrollbar-width: thin; scrollbar-color: rgba(185, 0, 20, .35) transparent;
 }
 .gallery:focus-visible { outline-offset: -4px; }
@@ -515,7 +525,8 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 
 /* ===== الشريط الثابت (هاتف وتابلت) ===== */
 .sticky-cta {
-  position: fixed; inset: auto 12px calc(12px + env(safe-area-inset-bottom)); z-index: 60;
+  position: fixed; z-index: 60;
+  inset: auto max(12px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
   max-width: 560px; margin-inline: auto;
   display: flex; align-items: center; gap: 12px; padding: 10px 12px;
   background: rgba(255, 255, 255, .97); border-radius: 18px;
@@ -523,6 +534,7 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
   transform: translateY(150%); transition: transform .3s ease; visibility: hidden;
 }
 .sticky-cta.show { transform: none; visibility: visible; }
+.menu-open .sticky-cta.show { transform: translateY(150%); visibility: hidden; }
 .sticky-cta img { border-radius: 10px; flex: none; }
 .sticky-cta__text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
 .sticky-cta small { color: var(--muted); font-size: 12.5px; }
