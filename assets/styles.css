@@ -428,6 +428,43 @@ section[id], [id="top"] { scroll-margin-top: var(--header-h); }
 }
 .about__note { color: var(--text-2); margin-top: 14px; font-size: 15.5px; }
 
+/* ===== بطاقة الفريق (رابط صفحة الفريق) ===== */
+.team-cta {
+  display: grid; margin-top: 16px; border-radius: var(--radius-lg); overflow: hidden; min-width: 0;
+  background: radial-gradient(120% 140% at 100% 0%, #5A0B17 0%, var(--wine) 45%, var(--wine-2) 100%);
+  color: #fff; box-shadow: 0 18px 40px rgba(59, 7, 16, .25);
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+.team-cta__photo { display: block; position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
+.team-cta__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .6s ease; }
+.team-cta__photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(26, 4, 8, .55), transparent 45%);
+}
+.team-cta:hover .team-cta__photo img { transform: scale(1.03); }
+.team-cta__body { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(22px, 4.5vw, 40px); min-width: 0; }
+.team-cta h3 { font-size: clamp(24px, 5.4vw, 32px); font-weight: 900; text-wrap: balance; }
+.team-cta p { color: rgba(255, 255, 255, .82); font-size: 16.5px; }
+.team-cta__names { display: flex; flex-wrap: wrap; gap: 8px; }
+.team-cta__names li {
+  font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .16);
+}
+.team-cta__btn { margin-top: 6px; background: #fff; color: var(--primary); box-shadow: 0 10px 26px rgba(0, 0, 0, .25); }
+.team-cta__btn:hover { background: #FFF5F5; }
+.team-cta__hint { color: rgba(255, 255, 255, .6); font-size: 13.5px; }
+@media (max-width: 479px) { .team-cta__btn { align-self: stretch; } }
+/* تابلت: الصورة عريضة فوق النص (قصّ من الأعلى والأسفل فقط حتى لا يُقطع أحد من الجانبين) */
+@media (min-width: 600px) { .team-cta__photo { aspect-ratio: 16 / 9; } }
+/* حاسوب: الصورة بجانب النص */
+@media (min-width: 1100px) {
+  .team-cta { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: stretch; }
+  .team-cta__photo { aspect-ratio: auto; min-height: 360px; }
+  /* الأشخاص بين 7% و88% من عرض الصورة: نزيح القصّ قليلاً ليبقوا كاملين */
+  .team-cta__photo img { object-position: 42% 30%; }
+  .team-cta__body { justify-content: center; }
+}
+
 /* ===== التحميل ===== */
 .download {
   position: relative; overflow: hidden; color: #fff; text-align: center;
